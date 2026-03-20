@@ -1,0 +1,114 @@
+{
+  "projectType": "api-service",
+  "projectName": "HashiCorp Web Unified Docs",
+  "projectDescription": "A unified documentation content API and repository that consolidates all HashiCorp product documentation into a single source of truth, serving content to developer.hashicorp.com.",
+  "theme": "linden",
+  "primaryColor": "#242b2c",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "architecture"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/overview",
+              "contributing/repository-structure",
+              "contributing/versioned-content",
+              "contributing/edit-content",
+              "contributing/navigation-sidebars",
+              "contributing/redirects"
+            ]
+          },
+          {
+            "group": "Content Guide",
+            "pages": [
+              "content-guide/content-types",
+              "content-guide/create-new-page",
+              "content-guide/redirects"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/overview",
+              "api/content",
+              "api/all-docs-paths",
+              "api/content-versions",
+              "api/nav-data",
+              "api/redirects",
+              "api/supported-products"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Operations",
+        "groups": [
+          {
+            "group": "Local Development",
+            "pages": [
+              "operations/local-development",
+              "operations/docker-setup",
+              "operations/preview-environments"
+            ]
+          },
+          {
+            "group": "Migration",
+            "pages": [
+              "operations/migration-overview",
+              "operations/migrate-product",
+              "operations/update-mdx-files",
+              "operations/product-config"
+            ]
+          },
+          {
+            "group": "Monitoring",
+            "pages": [
+              "operations/broken-link-monitoring",
+              "operations/broken-link-checker",
+              "operations/algolia-search"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Unified content repository for all HashiCorp product documentation",
+    "REST API endpoints serving versioned documentation content",
+    "Versioned documentation support with semver-based directory structure",
+    "Automated broken link monitoring with PR comments and weekly scans",
+    "Algolia search integration for full-text documentation search",
+    "Docker-based local development environment",
+    "Navigation sidebar data served dynamically per product and version",
+    "MDX content processing with AST transforms at build time",
+    "Support for 20+ HashiCorp products including Terraform, Vault, Consul, and more",
+    "Migration tooling to move product docs into the unified repository"
+  ],
+  "publicApiSurface": [
+    "GET /api/content/[productSlug]/doc/[version]/[...docPath]",
+    "GET /api/content/[productSlug]/nav-data/[version]",
+    "GET /api/content/[productSlug]/redirects/[version]",
+    "GET /api/content/[productSlug]/version-metadata",
+    "GET /api/all-docs-paths",
+    "GET /api/content-versions",
+    "GET /api/supported-products",
+    "GET /api/assets/[...assetPath]"
+  ]
+}
